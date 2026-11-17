@@ -1,0 +1,6 @@
+tensor,shape,dtype,is_contiguous,stride,storage_offset,shares_memory_with_x
+x,"[2048, 2048]",torch.float32,True,"[2048, 1]",0,
+x.t() (transpose),"[2048, 2048]",torch.float32,False,"[1, 2048]",0,True
+x.t() (transpose) .contiguous(),"[2048, 2048]",torch.float32,True,"[2048, 1]",0,False
+"x[:, ::2] (step slice)","[2048, 1024]",torch.float32,False,"[2048, 2]",0,True
+"x[:, ::2] (step slice) .contiguous()","[2048, 1024]",torch.float32,True,"[1024, 1]",0,False

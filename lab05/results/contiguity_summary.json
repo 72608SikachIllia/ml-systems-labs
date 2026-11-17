@@ -1,0 +1,155 @@
+{
+  "size": 2048,
+  "iters_per_run": 20,
+  "runs": 5,
+  "torch_threads": 4,
+  "tensors": [
+    {
+      "tensor": "x",
+      "shape": [
+        2048,
+        2048
+      ],
+      "dtype": "torch.float32",
+      "is_contiguous": true,
+      "stride": [
+        2048,
+        1
+      ],
+      "storage_offset": 0,
+      "shares_memory_with_x": null
+    },
+    {
+      "tensor": "x.t() (transpose)",
+      "shape": [
+        2048,
+        2048
+      ],
+      "dtype": "torch.float32",
+      "is_contiguous": false,
+      "stride": [
+        1,
+        2048
+      ],
+      "storage_offset": 0,
+      "shares_memory_with_x": true
+    },
+    {
+      "tensor": "x.t() (transpose) .contiguous()",
+      "shape": [
+        2048,
+        2048
+      ],
+      "dtype": "torch.float32",
+      "is_contiguous": true,
+      "stride": [
+        2048,
+        1
+      ],
+      "storage_offset": 0,
+      "shares_memory_with_x": false
+    },
+    {
+      "tensor": "x[:, ::2] (step slice)",
+      "shape": [
+        2048,
+        1024
+      ],
+      "dtype": "torch.float32",
+      "is_contiguous": false,
+      "stride": [
+        2048,
+        2
+      ],
+      "storage_offset": 0,
+      "shares_memory_with_x": true
+    },
+    {
+      "tensor": "x[:, ::2] (step slice) .contiguous()",
+      "shape": [
+        2048,
+        1024
+      ],
+      "dtype": "torch.float32",
+      "is_contiguous": true,
+      "stride": [
+        1024,
+        1
+      ],
+      "storage_offset": 0,
+      "shares_memory_with_x": false
+    }
+  ],
+  "timing": [
+    {
+      "view": "x.t() (transpose)",
+      "op": "add (t + 1)",
+      "contiguous_ms": 2.3879499989561737,
+      "non_contiguous_ms": 1.8304799974430352,
+      "slowdown": 0.766548712595816
+    },
+    {
+      "view": "x.t() (transpose)",
+      "op": "sum(dim=1)",
+      "contiguous_ms": 1.3608550012577325,
+      "non_contiguous_ms": 4.919614997925237,
+      "slowdown": 3.615091242915975
+    },
+    {
+      "view": "x.t() (transpose)",
+      "op": "exp",
+      "contiguous_ms": 1.9198000023607165,
+      "non_contiguous_ms": 1.8775200005620718,
+      "slowdown": 0.9779768716810844
+    },
+    {
+      "view": "x.t() (transpose)",
+      "op": "matmul (t @ W)",
+      "contiguous_ms": 9.623969998210669,
+      "non_contiguous_ms": 10.743050003657117,
+      "slowdown": 1.1162804960587485
+    },
+    {
+      "view": "x.t() (transpose)",
+      "op": ".contiguous() copy",
+      "contiguous_ms": "",
+      "non_contiguous_ms": 6.5197199990507215,
+      "slowdown": ""
+    },
+    {
+      "view": "x[:, ::2] (step slice)",
+      "op": "add (t + 1)",
+      "contiguous_ms": 0.7984699972439557,
+      "non_contiguous_ms": 1.1781100009102374,
+      "slowdown": 1.4754593221744945
+    },
+    {
+      "view": "x[:, ::2] (step slice)",
+      "op": "sum(dim=1)",
+      "contiguous_ms": 0.5296899995300919,
+      "non_contiguous_ms": 0.8653500000946224,
+      "slowdown": 1.6336914060342977
+    },
+    {
+      "view": "x[:, ::2] (step slice)",
+      "op": "exp",
+      "contiguous_ms": 0.7746299961581826,
+      "non_contiguous_ms": 1.3174550025723875,
+      "slowdown": 1.700753920073291
+    },
+    {
+      "view": "x[:, ::2] (step slice)",
+      "op": "matmul (t @ W)",
+      "contiguous_ms": 4.314825002802536,
+      "non_contiguous_ms": 6.647820002399385,
+      "slowdown": 1.5406928434134728
+    },
+    {
+      "view": "x[:, ::2] (step slice)",
+      "op": ".contiguous() copy",
+      "contiguous_ms": "",
+      "non_contiguous_ms": 1.2072900019120425,
+      "slowdown": ""
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+# autograd graph of model(x).sum() (from loss.grad_fn)
+SumBackward0
+  AddmmBackward0
+    ReluBackward0
+    TBackward0
