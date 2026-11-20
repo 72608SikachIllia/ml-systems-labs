@@ -1,0 +1,49 @@
+# Lab 6 - single source of truth for a training run.
+# Override any field from the command line:
+#   python lab06/src/train.py --set data.batch_size=256 optimizer.name=sgd
+# Relative paths below are resolved against lab06/.
+
+seed: 42
+run_name: baseline          # also used as the checkpoint sub-folder
+device: auto                # auto | cpu | cuda
+summary_path: null          # if set, train.py writes a JSON summary here (used by study scripts)
+
+data:
+  root: ../data             # repo-level data/ (git-ignored), shared with Lab 3
+  val_size: 5000            # 60k official train -> 55k train / 5k val (same split as Lab 3)
+  batch_size: 128
+  eval_batch_size: 512
+  num_workers: 2
+  pin_memory: false
+  persistent_workers: false
+
+model:
+  name: cnn                 # best Lab 3 model: CNN, 20,490 params, 90.22% test acc
+
+optimizer:
+  name: adam                # adam | sgd
+  lr: 0.001
+  momentum: 0.9             # used by sgd only
+  weight_decay: 0.0
+
+scheduler:
+  name: none                # none | step | cosine | plateau
+  step_size: 4              # StepLR
+  gamma: 0.1                # StepLR
+  t_max: null               # CosineAnnealingLR (null -> train.epochs)
+  eta_min: 0.0              # CosineAnnealingLR
+  factor: 0.5               # ReduceLROnPlateau
+  patience: 1               # ReduceLROnPlateau (monitors val accuracy)
+
+train:
+  epochs: 5
+  grad_accum_steps: 1       # task 6: batch 64 x 4 = effective 256
+  stop_after_epoch: null    # task 7: simulate an interruption after this epoch
+
+checkpoint:
+  dir: checkpoints
+  resume_from: null         # path to last.pt to resume training
+
+mlflow:
+  tracking_uri: sqlite:///mlflow.db   # -> lab06/mlflow.db
+  experiment: lab06
