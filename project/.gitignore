@@ -1,0 +1,4 @@
+results_quick/
+models_quick/
+metrics_quick.json
+__pycache__/

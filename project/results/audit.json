@@ -1,0 +1,68 @@
+{
+  "class_counts": {
+    "train": {
+      "T-shirt/top": 5452,
+      "Trouser": 5490,
+      "Pullover": 5473,
+      "Dress": 5524,
+      "Coat": 5490,
+      "Sandal": 5491,
+      "Shirt": 5510,
+      "Sneaker": 5555,
+      "Bag": 5508,
+      "Ankle boot": 5507
+    },
+    "val": {
+      "T-shirt/top": 548,
+      "Trouser": 510,
+      "Pullover": 527,
+      "Dress": 476,
+      "Coat": 510,
+      "Sandal": 509,
+      "Shirt": 490,
+      "Sneaker": 445,
+      "Bag": 492,
+      "Ankle boot": 493
+    },
+    "test": {
+      "T-shirt/top": 1000,
+      "Trouser": 1000,
+      "Pullover": 1000,
+      "Dress": 1000,
+      "Coat": 1000,
+      "Sandal": 1000,
+      "Shirt": 1000,
+      "Sneaker": 1000,
+      "Bag": 1000,
+      "Ankle boot": 1000
+    }
+  },
+  "imbalance_ratio_max_over_min": {
+    "train": 1.018892149669846,
+    "val": 1.2314606741573033,
+    "test": 1.0
+  },
+  "identical_images_across_splits_after_cleaning": {
+    "val_in_train": 0,
+    "test_in_train": 0
+  },
+  "identical_pixels_with_conflicting_labels": 0,
+  "knn_label_suspects": {
+    "n": 2364,
+    "share_of_train": 0.042981818181818184,
+    "per_class": {
+      "Shirt": 607,
+      "Coat": 366,
+      "Pullover": 354,
+      "Sandal": 320,
+      "Dress": 227,
+      "T-shirt/top": 167,
+      "Bag": 129,
+      "Trouser": 84,
+      "Sneaker": 63,
+      "Ankle boot": 47
+    },
+    "method": "5-fold, k=5 nearest neighbours on raw pixels, all 5 disagree"
+  },
+  "passed": true
+}

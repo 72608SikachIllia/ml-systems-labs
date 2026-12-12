@@ -1,48 +1,54 @@
 # Individual Project Proposal
 
 **Student:** Illia Sikach  **Student ID:** 72608
-**Title:** Real-time traffic-sign recognition on a CPU-only edge device
+**Title:** On-device clothing-category classifier for a CPU-only edge device
 
 ## Problem
-Driver-assistance systems on low-cost hardware need to recognise traffic signs from a dash-camera
-crop in real time, without a GPU or network connection. The task is to classify a cropped
-traffic-sign image into one of 43 classes on a CPU-only device (Raspberry Pi 4 class) within a
-strict latency and storage budget.
+A retail or warehouse kiosk sorts returned items: a camera captures a centred, grey-scale
+product image, and the device must assign one of 10 clothing categories in real time. It runs on
+a small CPU-only box with no GPU and no network connection, so the model must meet a strict latency
+and storage budget while staying accurate on the hard, visually similar categories (shirt vs
+T-shirt vs pullover vs coat).
 
 ## Dataset
-**GTSRB** (German Traffic Sign Recognition Benchmark), available as `torchvision.datasets.GTSRB`:
-about 26.6k training and 12.6k test images, 43 classes, real-world lighting, blur and occlusion.
-Images are resized to 32×32 RGB. 10% of the training set is held out (seeded) for validation.
-Augmentation: small rotations, brightness/contrast jitter. There are no horizontal flips, because they change
-the meaning of some signs.
+**Fashion-MNIST** (course default project dataset), loaded with `torchvision.datasets.FashionMNIST`.
+- Source: Zalando Research (Xiao, Rasul & Vollgraf, 2017), MIT licence.
+- Size: 70,000 grey-scale 28×28 images, 10 balanced classes (60,000 train / 10,000 test), about 30 MB.
+- Split: 55,000 train / 5,000 validation (seed 42, the same split as Labs 3, 6 and 7) / official 10,000 test.
+  Normalisation statistics come from the train split only.
+- Known biases and limits: these are catalogue photos of Zalando products (mostly Western fashion), centred
+  on a clean background at a fixed scale. Real camera images will differ in lighting, background, pose and
+  resolution (domain shift). Classes 0, 2, 4 and 6 (T-shirt, pullover, coat, shirt) are visually close and
+  cause most errors.
 
 ## Success metric
-- **Primary:** top-1 test accuracy **≥ 95%** after optimization, losing at most 1 percentage point vs. the
-  FP32 baseline.
-- **Secondary:** macro-F1 (rare classes matter for safety), latency and model size below.
+- **Primary:** top-1 test accuracy **≥ 92%** for the final optimized (INT8) model, losing at most 1 percentage point
+  vs. the FP32 baseline.
+- **Secondary:** macro-F1, and recall of the hardest class (**shirt**) ≥ 70%.
 
 ## Deployment constraints
 | Constraint | Target | How it is measured |
 |---|---|---|
-| Latency | **≤ 50 ms** per image (batch 1) | median of 100 runs after warm-up, CPU, `torch.set_num_threads(1)` as an edge-device proxy |
+| Latency | **≤ 50 ms** per image (batch 1) | median of 100 runs after warm-up, CPU, `torch.set_num_threads(1)` as an edge proxy |
 | Model size | **≤ 5 MB** | size of the saved model file on disk |
 | Hardware | CPU only, no GPU | — |
 
 ## Baseline model
-A compact CNN, either 3 conv blocks (32-64-128 channels, BatchNorm, ReLU, MaxPool) + global average
-pooling + linear layer, or MobileNetV2-0.5 adapted to 32×32. About 0.3–0.7M parameters, i.e.
-1.2–2.8 MB in FP32. Training reuses the Lab 6 pipeline (YAML config, seed, checkpoints, MLflow).
+A compact CNN: 5 Conv-BN-ReLU layers (32-32 | pool | 64-64 | pool | 128), global average pooling,
+dropout, and FC to 10 classes. About 0.14M parameters, roughly 0.6 MB in FP32. Trained with the Lab 6 pipeline
+practices (seed 42, Adam + cosine LR, light augmentation: random crop with 2-px padding and horizontal flip).
 
 ## Planned optimization: quantization
-1. **Post-training static INT8 quantization** (PyTorch eager mode / FX: fuse Conv+BN+ReLU,
-   calibrate on about 500 training images). This gives a 4× size reduction and faster integer kernels on CPU.
+1. **Post-training static INT8 quantization** (FX graph mode, fuse Conv+BN+ReLU, calibrate on 500 random
+   training images, fbgemm backend). This gives about 4× smaller weights and integer kernels on CPU.
 2. If accuracy drops by more than 1 pp, switch to **quantization-aware training** for a few epochs.
-3. Report FP32 vs INT8: accuracy, macro-F1, median/p95 latency, file size, and an accuracy-vs-latency plot.
+3. Report FP32 vs INT8 accuracy, macro-F1, shirt recall, median/p95 latency, file size, and an accuracy-vs-latency plot.
 
 ## Risks and mitigation
-- *Accuracy drop after INT8:* mitigated by per-channel weight quantization and QAT.
-- *Laptop CPU is not a Raspberry Pi:* single-thread latency is used as a conservative proxy, and the
-  measurement protocol is documented so it can be repeated on target hardware.
+- *Shirt/T-shirt/pullover confusion:* tracked with per-class recall and error-slice analysis (Lab 11).
+- *Laptop CPU differs from the target box:* single-thread latency is used as a conservative proxy, with a documented protocol.
+- *Domain shift to real photos:* the corruption tests in Lab 11 (noise, blur, brightness) estimate the sensitivity.
 
-## Deliverables
-Training and quantization code in `ml-systems-labs/project/`, MLflow runs, benchmark table, and final report.
+## Milestones
+Lab 8: data pipeline + baseline + `metrics.json` · Lab 10: deployed prototype (FastAPI) ·
+Lab 11: hardening, `model_card.md`. Code lives in `project/`.

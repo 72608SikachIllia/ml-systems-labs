@@ -1,0 +1,135 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "check": "columns present",
+      "passed": true,
+      "detail": "['split', 'index', 'label', 'class_name', 'sha256']",
+      "severity": "error"
+    },
+    {
+      "check": "no missing values",
+      "passed": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "check": "split in {train_pool, test}",
+      "passed": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "check": "train_pool has 60000 rows",
+      "passed": true,
+      "detail": "60000",
+      "severity": "error"
+    },
+    {
+      "check": "test has 10000 rows",
+      "passed": true,
+      "detail": "10000",
+      "severity": "error"
+    },
+    {
+      "check": "label is int in [0, 9]",
+      "passed": true,
+      "detail": "0 bad",
+      "severity": "error"
+    },
+    {
+      "check": "class_name matches label",
+      "passed": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "check": "all 10 classes present in train_pool",
+      "passed": true,
+      "detail": "{0: 6000, 1: 6000, 2: 6000, 3: 6000, 4: 6000, 5: 6000, 6: 6000, 7: 6000, 8: 6000, 9: 6000}",
+      "severity": "error"
+    },
+    {
+      "check": "train_pool classes balanced (max/min <= 1.05)",
+      "passed": true,
+      "detail": "ratio 1.000",
+      "severity": "warning"
+    },
+    {
+      "check": "all 10 classes present in test",
+      "passed": true,
+      "detail": "{0: 1000, 1: 1000, 2: 1000, 3: 1000, 4: 1000, 5: 1000, 6: 1000, 7: 1000, 8: 1000, 9: 1000}",
+      "severity": "error"
+    },
+    {
+      "check": "test classes balanced (max/min <= 1.05)",
+      "passed": true,
+      "detail": "ratio 1.000",
+      "severity": "warning"
+    },
+    {
+      "check": "sha256 is 64 hex chars",
+      "passed": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "check": "train_pool tensor shape (N, 28, 28)",
+      "passed": true,
+      "detail": "(60000, 28, 28)",
+      "severity": "error"
+    },
+    {
+      "check": "train_pool dtype uint8",
+      "passed": true,
+      "detail": "torch.uint8",
+      "severity": "error"
+    },
+    {
+      "check": "train_pool no constant (blank) images",
+      "passed": true,
+      "detail": "0 blank",
+      "severity": "warning"
+    },
+    {
+      "check": "test tensor shape (N, 28, 28)",
+      "passed": true,
+      "detail": "(10000, 28, 28)",
+      "severity": "error"
+    },
+    {
+      "check": "test dtype uint8",
+      "passed": true,
+      "detail": "torch.uint8",
+      "severity": "error"
+    },
+    {
+      "check": "test no constant (blank) images",
+      "passed": true,
+      "detail": "0 blank",
+      "severity": "warning"
+    },
+    {
+      "check": "no test image identical to a training image",
+      "passed": true,
+      "detail": "0 test images",
+      "severity": "warning"
+    }
+  ],
+  "stats": {
+    "train_pool": {
+      "min": 0,
+      "max": 255,
+      "mean": 0.28604060411453247,
+      "blank_images": 0
+    },
+    "test": {
+      "min": 0,
+      "max": 255,
+      "mean": 0.2868492603302002,
+      "blank_images": 0
+    },
+    "exact_duplicate_rows": 0,
+    "test_identical_to_train": 0
+  }
+}

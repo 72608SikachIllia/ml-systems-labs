@@ -1,0 +1,80 @@
+{
+  "model": "ProjectCNN (5x Conv-BN-ReLU, GAP, dropout, FC)",
+  "params": 140458,
+  "precision": "fp32",
+  "checkpoint": "models/baseline.pt",
+  "test_accuracy": 0.9240999817848206,
+  "test_macro_f1": 0.9240544025323623,
+  "best_val_accuracy": 0.925599992275238,
+  "per_class_recall": {
+    "T-shirt/top": 0.87,
+    "Trouser": 0.981,
+    "Pullover": 0.893,
+    "Dress": 0.915,
+    "Coat": 0.917,
+    "Sandal": 0.976,
+    "Shirt": 0.77,
+    "Sneaker": 0.97,
+    "Bag": 0.988,
+    "Ankle boot": 0.961
+  },
+  "shirt_recall": 0.77,
+  "latency_ms_b1_1thread": 1.4610500074923038,
+  "latency_ms_b1_4threads": 1.0518500348553061,
+  "size_mb": 0.5481204986572266,
+  "train_time_s": 1219.5104729000013,
+  "epochs": 15,
+  "targets": {
+    "test_acc": 0.92,
+    "shirt_recall": 0.7,
+    "latency_ms_b1": 50.0,
+    "size_mb": 5.0
+  },
+  "meets_targets_fp32": {
+    "test_acc": true,
+    "shirt_recall": true,
+    "latency_ms_b1": true,
+    "size_mb": true
+  },
+  "note": "Targets in lab06/proposal.md apply to the final INT8 model; this is the FP32 baseline.",
+  "data_fingerprint": {
+    "data/project/manifest.csv": "e52a8507e811702bc1d603f18a5a2d6c4072ba8559fee907035bbdddc7968788",
+    "data/project/fmnist_processed.pt": "c32949d46853b1438b96efc4f109ee96ad6de41e3165fd2230b72b270a938d49"
+  },
+  "split_counts": {
+    "train": 55000,
+    "val": 5000,
+    "test": 10000
+  },
+  "config": {
+    "seed": 42,
+    "num_classes": 10,
+    "val_size": 5000,
+    "expected": {
+      "train_pool": 60000,
+      "test": 10000,
+      "shape": [
+        28,
+        28
+      ]
+    },
+    "batch_size": 128,
+    "epochs": 15,
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "aug": {
+      "crop_padding": 2,
+      "hflip": true
+    },
+    "targets": {
+      "test_acc": 0.92,
+      "shirt_recall": 0.7,
+      "latency_ms_b1": 50.0,
+      "size_mb": 5.0
+    },
+    "latency_runs": 100
+  },
+  "torch": "2.3.1+cpu",
+  "git_commit_at_training": "2ed083f",
+  "quick_smoke_test": false
+}

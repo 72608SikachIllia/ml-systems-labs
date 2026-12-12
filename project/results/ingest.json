@@ -1,0 +1,8 @@
+{
+  "source": "torchvision.datasets.FashionMNIST (Zalando Research, MIT licence)",
+  "rows": 70000,
+  "train_pool": 60000,
+  "test": 10000,
+  "manifest": "data/project/manifest.csv",
+  "seconds": 0.5
+}
