@@ -1,0 +1,6 @@
+{
+  "Cloud": "Pruned + static quant",
+  "Edge": "Pruned + static quant",
+  "Mobile": "Pruned + static quant",
+  "TinyML": "Distilled + static quant"
+}

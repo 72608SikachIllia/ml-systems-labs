@@ -1,0 +1,71 @@
+{
+  "backend": "fbgemm",
+  "fp32": {
+    "variant": "Baseline fp32",
+    "test_acc": 0.9286999702453613,
+    "size_bytes": 3992888,
+    "lat_b1_ms": 1.0102000087499619,
+    "lat_b128_ms": 75.40065003558993
+  },
+  "static": {
+    "variant": "Static int8 (train calib)",
+    "test_acc": 0.9283999800682068,
+    "size_bytes": 1014006,
+    "lat_b1_ms": 0.5596500122919679,
+    "lat_b128_ms": 20.073950057849288
+  },
+  "calibration": [
+    {
+      "calib": "500 random training images",
+      "acc": 0.9283999800682068,
+      "drop": 0.0299990177154541
+    },
+    {
+      "calib": "500 images of one class (trouser)",
+      "acc": 0.9282000064849854,
+      "drop": 0.049996376037597656
+    },
+    {
+      "calib": "500 Gaussian-noise images",
+      "acc": 0.9282000064849854,
+      "drop": 0.049996376037597656
+    }
+  ],
+  "scales": {
+    "train": {
+      "conv1": 0.01952015794813633,
+      "conv2": 0.03311717137694359,
+      "conv3": 0.06020753085613251,
+      "fc1": 0.3007596433162689,
+      "fc2": 0.616588830947876
+    },
+    "one_class": {
+      "conv1": 0.02015707828104496,
+      "conv2": 0.038741178810596466,
+      "conv3": 0.06264045834541321,
+      "fc1": 0.1874808520078659,
+      "fc2": 0.43730777502059937
+    },
+    "noise": {
+      "conv1": 0.0241253525018692,
+      "conv2": 0.04902775585651398,
+      "conv3": 0.07941612601280212,
+      "fc1": 0.24164697527885437,
+      "fc2": 0.44780203700065613
+    }
+  },
+  "env": {
+    "python": "3.11.8",
+    "torch": "2.3.1+cpu",
+    "threads": 4,
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 140 Stepping 1, GenuineIntel",
+    "quant_backend": "fbgemm",
+    "supported_engines": [
+      "none",
+      "onednn",
+      "x86",
+      "fbgemm"
+    ]
+  }
+}

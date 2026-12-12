@@ -1,0 +1,36 @@
+[
+  {
+    "model": "baseline",
+    "onnx_file": "baseline.onnx",
+    "onnx_bytes": 3991521,
+    "max_abs_diff": 7.62939453125e-06,
+    "mean_abs_diff": 7.223085276564234e-07,
+    "passes_tol": true,
+    "argmax_agreement": 1.0,
+    "acc_torch": 0.9287,
+    "acc_ort": 0.9287,
+    "torch_b1": 1.1413500178605318,
+    "torch_b128": 73.37574998382479,
+    "ort_b1": 0.3184000961482525,
+    "ort_b128": 31.29610000178218,
+    "ort_version": "1.18.0",
+    "onnx_version": "1.16.1"
+  },
+  {
+    "model": "distilled",
+    "onnx_file": "distilled.onnx",
+    "onnx_bytes": 424946,
+    "max_abs_diff": 1.1444091796875e-05,
+    "mean_abs_diff": 1.104396460505086e-06,
+    "passes_tol": true,
+    "argmax_agreement": 1.0,
+    "acc_torch": 0.9113,
+    "acc_ort": 0.9113,
+    "torch_b1": 0.3304999554529786,
+    "torch_b128": 11.50974992197007,
+    "ort_b1": 0.0606500543653965,
+    "ort_b128": 2.4737000931054354,
+    "ort_version": "1.18.0",
+    "onnx_version": "1.16.1"
+  }
+]

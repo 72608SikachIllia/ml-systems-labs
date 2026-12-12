@@ -1,0 +1,41 @@
+{
+  "backend": "fbgemm",
+  "fp32": {
+    "variant": "Baseline fp32",
+    "test_acc": 0.9286999702453613,
+    "size_bytes": 3992888,
+    "lat_b1_ms": 1.086750067770481,
+    "lat_b128_ms": 74.85524995718151
+  },
+  "dynamic": {
+    "variant": "Dynamic int8 (Linear)",
+    "test_acc": 0.9283999800682068,
+    "size_bytes": 1280556,
+    "lat_b1_ms": 1.1476000072434545,
+    "lat_b128_ms": 66.1114000249654
+  },
+  "linear_param_share": 0.9070895918927969,
+  "layers": [
+    "conv1: Conv2d",
+    "conv2: Conv2d",
+    "conv3: Conv2d",
+    "pool: MaxPool2d",
+    "fc1: Linear",
+    "fc2: Linear",
+    "dropout: Dropout"
+  ],
+  "env": {
+    "python": "3.11.8",
+    "torch": "2.3.1+cpu",
+    "threads": 4,
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 140 Stepping 1, GenuineIntel",
+    "quant_backend": "fbgemm",
+    "supported_engines": [
+      "none",
+      "onednn",
+      "x86",
+      "fbgemm"
+    ]
+  }
+}

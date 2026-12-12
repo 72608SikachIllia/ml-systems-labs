@@ -1,0 +1,151 @@
+{
+  "backend": "fbgemm",
+  "rows": [
+    {
+      "variant": "Baseline",
+      "test_acc": 0.9286999702453613,
+      "size_bytes": 3992888,
+      "lat_b1_ms": 1.1014000046998262,
+      "lat_b128_ms": 75.6612999830395,
+      "source": "baseline",
+      "precision": "fp32",
+      "required": true,
+      "runtime": "PyTorch",
+      "params": 997434
+    },
+    {
+      "variant": "Pruned (structured 50%)",
+      "test_acc": 0.9308000206947327,
+      "size_bytes": 1909048,
+      "lat_b1_ms": 0.4875999875366688,
+      "lat_b128_ms": 30.85545008070767,
+      "source": "pruned",
+      "precision": "fp32",
+      "required": true,
+      "runtime": "PyTorch",
+      "params": 476474
+    },
+    {
+      "variant": "Distilled (KD student)",
+      "test_acc": 0.911300003528595,
+      "size_bytes": 426176,
+      "lat_b1_ms": 0.21059997379779816,
+      "lat_b128_ms": 11.702649993821979,
+      "source": "distilled",
+      "precision": "fp32",
+      "required": true,
+      "runtime": "PyTorch",
+      "params": 105866
+    },
+    {
+      "variant": "Dynamic quant",
+      "test_acc": 0.9283999800682068,
+      "size_bytes": 1280556,
+      "lat_b1_ms": 1.1204498587176204,
+      "lat_b128_ms": 66.8293999042362,
+      "source": "baseline",
+      "precision": "int8 dyn",
+      "required": true,
+      "runtime": "PyTorch",
+      "params": 997434
+    },
+    {
+      "variant": "Static quant",
+      "test_acc": 0.9283999800682068,
+      "size_bytes": 1014006,
+      "lat_b1_ms": 0.484699965454638,
+      "lat_b128_ms": 19.22895002644509,
+      "source": "baseline",
+      "precision": "int8",
+      "required": true,
+      "runtime": "PyTorch",
+      "params": 997434
+    },
+    {
+      "variant": "Pruned + static quant",
+      "test_acc": 0.9301999807357788,
+      "size_bytes": 490934,
+      "lat_b1_ms": 0.42934995144605637,
+      "lat_b128_ms": 10.597300017252564,
+      "source": "pruned",
+      "precision": "int8",
+      "required": true,
+      "runtime": "PyTorch",
+      "params": 476474
+    },
+    {
+      "variant": "Distilled + static quant",
+      "test_acc": 0.9125999808311462,
+      "size_bytes": 115784,
+      "lat_b1_ms": 0.3844000166282058,
+      "lat_b128_ms": 5.1715499721467495,
+      "source": "distilled",
+      "precision": "int8",
+      "required": true,
+      "runtime": "PyTorch",
+      "params": 105866
+    },
+    {
+      "variant": "Pruned + dynamic quant",
+      "test_acc": 0.9304999709129333,
+      "size_bytes": 551468,
+      "lat_b1_ms": 0.6301000248640776,
+      "lat_b128_ms": 30.54705006070435,
+      "source": "pruned",
+      "precision": "int8 dyn",
+      "required": false,
+      "runtime": "PyTorch",
+      "params": 476474
+    },
+    {
+      "variant": "Distilled + dynamic quant",
+      "test_acc": 0.911899983882904,
+      "size_bytes": 124658,
+      "lat_b1_ms": 0.3496999852359295,
+      "lat_b128_ms": 12.36839999910444,
+      "source": "distilled",
+      "precision": "int8 dyn",
+      "required": false,
+      "runtime": "PyTorch",
+      "params": 105866
+    },
+    {
+      "variant": "Baseline fp32 (ONNX Runtime)",
+      "test_acc": 0.9287,
+      "size_bytes": 3991521,
+      "lat_b1_ms": 0.3184000961482525,
+      "lat_b128_ms": 31.29610000178218,
+      "source": "baseline",
+      "precision": "fp32",
+      "required": false,
+      "runtime": "ONNX Runtime",
+      "params": 997434
+    },
+    {
+      "variant": "Distilled fp32 (ONNX Runtime)",
+      "test_acc": 0.9113,
+      "size_bytes": 424946,
+      "lat_b1_ms": 0.0606500543653965,
+      "lat_b128_ms": 2.4737000931054354,
+      "source": "distilled",
+      "precision": "fp32",
+      "required": false,
+      "runtime": "ONNX Runtime",
+      "params": 105866
+    }
+  ],
+  "env": {
+    "python": "3.11.8",
+    "torch": "2.3.1+cpu",
+    "threads": 4,
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 140 Stepping 1, GenuineIntel",
+    "quant_backend": "fbgemm",
+    "supported_engines": [
+      "none",
+      "onednn",
+      "x86",
+      "fbgemm"
+    ]
+  }
+}
