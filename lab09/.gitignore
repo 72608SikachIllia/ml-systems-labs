@@ -1,0 +1,7 @@
+checkpoints/
+checkpoints_quick/
+results_quick/
+export/
+__pycache__/
+*.pt
+*.onnx

@@ -1,0 +1,13 @@
+python 3.11.8
+platform Windows-10-10.0.19045-SP0
+cpu_count 8
+torch 2.3.1
+torchvision 0.18.1
+numpy 1.26.4
+scipy 1.13.1
+matplotlib 3.9.0
+onnx 1.16.1
+onnxruntime 1.18.0
+codecarbon 2.4.2
+psutil 5.9.8
+torch_threads 4
