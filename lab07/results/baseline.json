@@ -1,0 +1,90 @@
+{
+  "name": "Baseline (teacher)",
+  "params": 997434,
+  "params_nonzero": 997434,
+  "test_acc": 0.9287,
+  "val_acc": 0.931,
+  "size_bytes": 3992888,
+  "sizes": {
+    "dense": 3992696,
+    "csr_int64": 11974810,
+    "csr_int32": 7985050,
+    "dense_gzip": 3708447
+  },
+  "lat_b1_ms": 0.9865500032901764,
+  "lat_b128_ms": 75.24024997837842,
+  "macs": 30031776,
+  "macs_nonzero": 30031776,
+  "train_time_s": 692.7306313998997,
+  "epochs": 8,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.48680781866203654,
+      "train_acc": 0.8213090909090909,
+      "val_acc": 0.8824
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.28442461882071063,
+      "train_acc": 0.8958545454545455,
+      "val_acc": 0.8966
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.2334750637661327,
+      "train_acc": 0.9143454545454546,
+      "val_acc": 0.9176
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.20195850293853065,
+      "train_acc": 0.9256545454545455,
+      "val_acc": 0.922
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.17502394082546235,
+      "train_acc": 0.9352909090909091,
+      "val_acc": 0.9264
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.15537810057726772,
+      "train_acc": 0.943,
+      "val_acc": 0.925
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.13570976132696325,
+      "train_acc": 0.949709090909091,
+      "val_acc": 0.9246
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.11995013302564621,
+      "train_acc": 0.9545454545454546,
+      "val_acc": 0.931
+    }
+  ],
+  "n_train": 55000,
+  "layers": {
+    "conv1.weight": 288,
+    "conv1.bias": 32,
+    "conv2.weight": 18432,
+    "conv2.bias": 64,
+    "conv3.weight": 73728,
+    "conv3.bias": 128,
+    "fc1.weight": 903168,
+    "fc1.bias": 144,
+    "fc2.weight": 1440,
+    "fc2.bias": 10
+  },
+  "env": {
+    "python": "3.11.8",
+    "torch": "2.3.1+cpu",
+    "threads": 4,
+    "cpu": "Intel64 Family 6 Model 140 Stepping 1, GenuineIntel",
+    "train_device": "cpu"
+  }
+}

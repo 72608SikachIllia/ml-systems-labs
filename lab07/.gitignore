@@ -1,0 +1,5 @@
+checkpoints/
+checkpoints_quick/
+results_quick/
+__pycache__/
+*.pt

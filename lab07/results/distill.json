@@ -1,0 +1,255 @@
+{
+  "teacher": {
+    "name": "Baseline (teacher)",
+    "params": 997434,
+    "params_nonzero": 997434,
+    "test_acc": 0.9287,
+    "val_acc": 0.931,
+    "size_bytes": 3992888,
+    "sizes": {
+      "dense": 3992696,
+      "csr_int64": 11974810,
+      "csr_int32": 7985050,
+      "dense_gzip": 3708447
+    },
+    "lat_b1_ms": 0.9865500032901764,
+    "lat_b128_ms": 75.24024997837842,
+    "macs": 30031776,
+    "macs_nonzero": 30031776,
+    "train_time_s": 692.7306313998997,
+    "epochs": 8,
+    "history": [
+      {
+        "epoch": 1,
+        "train_loss": 0.48680781866203654,
+        "train_acc": 0.8213090909090909,
+        "val_acc": 0.8824
+      },
+      {
+        "epoch": 2,
+        "train_loss": 0.28442461882071063,
+        "train_acc": 0.8958545454545455,
+        "val_acc": 0.8966
+      },
+      {
+        "epoch": 3,
+        "train_loss": 0.2334750637661327,
+        "train_acc": 0.9143454545454546,
+        "val_acc": 0.9176
+      },
+      {
+        "epoch": 4,
+        "train_loss": 0.20195850293853065,
+        "train_acc": 0.9256545454545455,
+        "val_acc": 0.922
+      },
+      {
+        "epoch": 5,
+        "train_loss": 0.17502394082546235,
+        "train_acc": 0.9352909090909091,
+        "val_acc": 0.9264
+      },
+      {
+        "epoch": 6,
+        "train_loss": 0.15537810057726772,
+        "train_acc": 0.943,
+        "val_acc": 0.925
+      },
+      {
+        "epoch": 7,
+        "train_loss": 0.13570976132696325,
+        "train_acc": 0.949709090909091,
+        "val_acc": 0.9246
+      },
+      {
+        "epoch": 8,
+        "train_loss": 0.11995013302564621,
+        "train_acc": 0.9545454545454546,
+        "val_acc": 0.931
+      }
+    ],
+    "n_train": 55000,
+    "layers": {
+      "conv1.weight": 288,
+      "conv1.bias": 32,
+      "conv2.weight": 18432,
+      "conv2.bias": 64,
+      "conv3.weight": 73728,
+      "conv3.bias": 128,
+      "fc1.weight": 903168,
+      "fc1.bias": 144,
+      "fc2.weight": 1440,
+      "fc2.bias": 10
+    },
+    "env": {
+      "python": "3.11.8",
+      "torch": "2.3.1+cpu",
+      "threads": 4,
+      "cpu": "Intel64 Family 6 Model 140 Stepping 1, GenuineIntel",
+      "train_device": "cpu"
+    }
+  },
+  "student_plain": {
+    "name": "student_plain",
+    "params": 105866,
+    "test_acc": 0.9092,
+    "val_acc": 0.91,
+    "size_bytes": 426696,
+    "sizes": {
+      "dense": 425984,
+      "csr_int64": 1274982,
+      "csr_int32": 851494,
+      "dense_gzip": 395354
+    },
+    "lat_b1_ms": 0.22969988640397787,
+    "lat_b128_ms": 11.955350171774626,
+    "macs": 1117056,
+    "macs_nonzero": 1117056,
+    "train_time_s": 110.32966029993258,
+    "history": [
+      {
+        "epoch": 1,
+        "train_loss": 0.5376941101074219,
+        "train_acc": 0.8070909090909091,
+        "val_acc": 0.8476
+      },
+      {
+        "epoch": 2,
+        "train_loss": 0.34854655649011784,
+        "train_acc": 0.8749454545454546,
+        "val_acc": 0.8666
+      },
+      {
+        "epoch": 3,
+        "train_loss": 0.2960916883902116,
+        "train_acc": 0.892,
+        "val_acc": 0.891
+      },
+      {
+        "epoch": 4,
+        "train_loss": 0.2678039615891197,
+        "train_acc": 0.903,
+        "val_acc": 0.8846
+      },
+      {
+        "epoch": 5,
+        "train_loss": 0.24558061493093317,
+        "train_acc": 0.9105272727272727,
+        "val_acc": 0.8972
+      },
+      {
+        "epoch": 6,
+        "train_loss": 0.22706016838984056,
+        "train_acc": 0.9175454545454546,
+        "val_acc": 0.9076
+      },
+      {
+        "epoch": 7,
+        "train_loss": 0.2120018647930839,
+        "train_acc": 0.9225454545454546,
+        "val_acc": 0.9086
+      },
+      {
+        "epoch": 8,
+        "train_loss": 0.1979988265362653,
+        "train_acc": 0.9279454545454545,
+        "val_acc": 0.9066
+      },
+      {
+        "epoch": 9,
+        "train_loss": 0.18876664775935087,
+        "train_acc": 0.9306181818181818,
+        "val_acc": 0.9108
+      },
+      {
+        "epoch": 10,
+        "train_loss": 0.1782465674118562,
+        "train_acc": 0.9346545454545454,
+        "val_acc": 0.91
+      }
+    ]
+  },
+  "student_kd": {
+    "name": "student_kd",
+    "params": 105866,
+    "test_acc": 0.9113,
+    "val_acc": 0.9146,
+    "size_bytes": 426660,
+    "sizes": {
+      "dense": 425984,
+      "csr_int64": 1274982,
+      "csr_int32": 851494,
+      "dense_gzip": 395296
+    },
+    "lat_b1_ms": 0.22285000886768103,
+    "lat_b128_ms": 11.973949964158237,
+    "macs": 1117056,
+    "macs_nonzero": 1117056,
+    "train_time_s": 439.2600680999458,
+    "history": [
+      {
+        "epoch": 1,
+        "train_loss": 2.5203785649906507,
+        "train_acc": 0.7991272727272727,
+        "val_acc": 0.8618
+      },
+      {
+        "epoch": 2,
+        "train_loss": 1.1406550216154618,
+        "train_acc": 0.8695636363636363,
+        "val_acc": 0.8676
+      },
+      {
+        "epoch": 3,
+        "train_loss": 0.8609529378110712,
+        "train_acc": 0.8872909090909091,
+        "val_acc": 0.8866
+      },
+      {
+        "epoch": 4,
+        "train_loss": 0.6960835353591225,
+        "train_acc": 0.8994363636363636,
+        "val_acc": 0.8934
+      },
+      {
+        "epoch": 5,
+        "train_loss": 0.5960100580518896,
+        "train_acc": 0.9064909090909091,
+        "val_acc": 0.8978
+      },
+      {
+        "epoch": 6,
+        "train_loss": 0.5285713761546394,
+        "train_acc": 0.9126909090909091,
+        "val_acc": 0.8998
+      },
+      {
+        "epoch": 7,
+        "train_loss": 0.47593342493230645,
+        "train_acc": 0.9169090909090909,
+        "val_acc": 0.9064
+      },
+      {
+        "epoch": 8,
+        "train_loss": 0.42723792784430764,
+        "train_acc": 0.9226909090909091,
+        "val_acc": 0.9066
+      },
+      {
+        "epoch": 9,
+        "train_loss": 0.3987579800085588,
+        "train_acc": 0.9251090909090909,
+        "val_acc": 0.9148
+      },
+      {
+        "epoch": 10,
+        "train_loss": 0.3731386985171925,
+        "train_acc": 0.9280909090909091,
+        "val_acc": 0.9146
+      }
+    ]
+  },
+  "T": 4.0,
+  "alpha": 0.5,
+  "kl_direction": "teacher||student"
+}
